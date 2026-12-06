@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Many Hands | Household help for moms in Wake Forest and Franklinton, NC</title>
+<meta name="description" content="Local, vetted helpers for laundry, kitchen resets, tidying and more in Wake Forest, Youngsville and Franklinton, NC. Join the waitlist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1D2B36;
+    --ink-soft:#4A5A66;
+    --paper:#FFFFFF;
+    --sky:#E4EFF4;
+    --pad:#FFE680;
+    --pad-line:#E9C94A;
+    --pine:#2E5E4E;
+    --pine-dark:#224639;
+    --pencil:#C8433A;
+    --radius-lg:22px;
+    --radius-sm:10px;
+    --wrap:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.125rem;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+  img{max-width:100%}
+  a{color:var(--pine)}
+  :focus-visible{outline:3px solid var(--pencil);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.1;margin:0 0 .5em;letter-spacing:-.02em}
+  h1{font-size:clamp(2.6rem,6vw,4.5rem);font-weight:800}
+  h2{font-size:clamp(2rem,4vw,2.9rem);font-weight:800}
+  h3{font-size:1.3rem;font-weight:600;letter-spacing:-.01em}
+  p{margin:0 0 1em;max-width:62ch}
+  .lede{font-size:1.3rem;color:var(--ink-soft)}
+
+  /* placeholder highlighter: things Marc + wife must fill in before launch */
+  .fill{background:linear-gradient(transparent 55%, #FFD84D 55%);padding:0 .15em;font-weight:600}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);border-bottom:1px solid #E6ECEF}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-weight:800;font-size:1.4rem;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:.45rem}
+  .brand svg{width:30px;height:30px}
+  nav ul{display:flex;gap:1.6rem;list-style:none;margin:0;padding:0;align-items:center}
+  nav a{text-decoration:none;color:var(--ink);font-weight:600;font-size:1rem}
+  nav a:hover{color:var(--pine)}
+  .btn{display:inline-block;background:var(--pine);color:#fff;text-decoration:none;font-weight:600;padding:.8rem 1.4rem;border-radius:999px;border:0;font:inherit;font-weight:600;cursor:pointer;transition:background .15s}
+  .btn:hover{background:var(--pine-dark)}
+  .btn.ghost{background:transparent;color:var(--pine);box-shadow:inset 0 0 0 2px var(--pine)}
+  .btn.ghost:hover{background:var(--pine);color:#fff}
+  nav .btn{padding:.55rem 1.1rem;color:#fff}
+  @media (max-width:760px){nav li:not(:last-child){display:none}}
+
+  /* hero */
+  .hero{background:var(--sky);padding:72px 0 96px;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .hero .where{font-weight:600;color:var(--pine);margin-bottom:1rem}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:1.6rem}
+  @media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.hero{padding:48px 0 72px}}
+
+  /* the notepad: the one bold thing on the page */
+  .notepad{position:relative;background:var(--pad);border-radius:6px;padding:46px 34px 34px 64px;transform:rotate(2.2deg);box-shadow:0 22px 40px -18px rgba(29,43,54,.45);
+    background-image:repeating-linear-gradient(var(--pad) 0 41px, var(--pad-line) 41px 42px);background-position:0 30px;max-width:440px;justify-self:center;width:100%}
+  .notepad::before{content:"";position:absolute;left:46px;top:0;bottom:0;width:2px;background:rgba(200,67,58,.45)}
+  .notepad::after{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:rgba(255,255,255,.6);transform:rotate(-3deg)}
+  .notepad .title{font-family:"Caveat",cursive;font-size:2rem;font-weight:700;line-height:42px;margin:0 0 0 -8px;color:var(--ink)}
+  .notepad ul{list-style:none;margin:0;padding:0}
+  .notepad li{font-family:"Caveat",cursive;font-size:1.75rem;line-height:42px;position:relative;color:var(--ink);white-space:nowrap}
+  .notepad li .strike{position:absolute;left:-4px;top:50%;height:3px;width:0;background:var(--pencil);border-radius:2px;transform:rotate(-1.5deg)}
+  .notepad li .tick{position:absolute;left:-44px;top:7px;width:28px;height:28px;opacity:0}
+  .notepad li.done .strike{width:calc(100% + 8px);transition:width .5s ease}
+  .notepad li.done .tick{opacity:1;transition:opacity .2s .35s}
+  .notepad li.done span.txt{color:rgba(29,43,54,.55);transition:color .4s}
+  .notepad .sig{font-family:"Caveat",cursive;font-size:1.5rem;text-align:right;margin-top:8px;color:var(--pine)}
+  @media (prefers-reduced-motion:reduce){.notepad li .strike,.notepad li .tick,.notepad li span.txt{transition:none!important}}
+
+  section{padding:96px 0}
+  .tint{background:var(--sky)}
+
+  /* how it works: a real 3-step sequence, so numbers earn their place */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:48px;counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:20px}
+  .steps li::before{content:counter(s);display:block;font-size:3.2rem;font-weight:800;color:var(--pine);line-height:1;margin-bottom:12px}
+  .steps p{color:var(--ink-soft);font-size:1.05rem}
+  @media (max-width:760px){.steps{grid-template-columns:1fr;gap:28px}}
+
+  /* task menu: reads like a price list, not a card grid */
+  .menu-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+  .menu{margin-top:40px;border-top:2px solid var(--ink)}
+  .menu-row{display:grid;grid-template-columns:1fr auto auto;gap:24px;align-items:baseline;padding:20px 0;border-bottom:1px solid #CBD7DD}
+  .menu-row h3{margin:0}
+  .menu-row .desc{grid-column:1/2;color:var(--ink-soft);font-size:1rem;margin:4px 0 0}
+  .menu-row .time{color:var(--ink-soft);font-size:1rem;white-space:nowrap}
+  .menu-row .price{font-weight:800;font-size:1.35rem;min-width:4.5ch;text-align:right}
+  .menu-note{font-size:1rem;color:var(--ink-soft);margin-top:18px}
+  @media (max-width:600px){.menu-row{grid-template-columns:1fr auto}.menu-row .time{grid-row:2;grid-column:1}}
+
+  /* two audiences */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+  .panel{border-radius:var(--radius-lg);padding:40px}
+  .panel.moms{background:var(--paper)}
+  .panel.helpers{background:var(--pine);color:#fff}
+  .panel.helpers p,.panel.helpers li{color:#E3EEE9}
+  .panel ul{padding-left:1.2em;margin:0 0 1.4em}
+  .panel li{margin-bottom:.4em}
+  .panel.helpers .btn{background:#fff;color:var(--pine)}
+  .panel.helpers .fill{color:var(--ink)}
+  @media (max-width:820px){.split{grid-template-columns:1fr}}
+
+  /* about */
+  .about{display:grid;grid-template-columns:280px 1fr;gap:56px;align-items:start}
+  .photo{aspect-ratio:4/5;border-radius:var(--radius-lg);background:var(--sky);display:grid;place-items:center;text-align:center;color:var(--ink-soft);font-size:1rem;padding:24px;border:2px dashed #A9BCC6}
+  @media (max-width:760px){.about{grid-template-columns:1fr}.photo{max-width:260px}}
+
+  /* area */
+  .towns{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+  .towns li{background:var(--paper);border:2px solid var(--ink);border-radius:999px;padding:.35rem 1rem;font-weight:600;font-size:1rem}
+
+  /* faq */
+  details{border-bottom:1px solid #CBD7DD;padding:18px 0}
+  details:first-of-type{border-top:2px solid var(--ink)}
+  summary{cursor:pointer;font-weight:600;font-size:1.15rem;list-style:none;display:flex;justify-content:space-between;gap:16px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--pine)}
+  details[open] summary::after{content:"\2212"}
+  details p{margin:12px 0 0;color:var(--ink-soft)}
+
+  /* waitlist */
+  .join{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  form{background:var(--paper);border-radius:var(--radius-lg);padding:36px;box-shadow:0 16px 40px -24px rgba(29,43,54,.4)}
+  fieldset{border:0;padding:0;margin:0 0 20px}
+  legend,label{font-weight:600;font-size:1rem;display:block;margin-bottom:6px}
+  .who{display:flex;gap:10px}
+  .who label{flex:1;margin:0}
+  .who input{position:absolute;opacity:0}
+  .who span{display:block;text-align:center;padding:.75rem;border-radius:var(--radius-sm);border:2px solid #CBD7DD;cursor:pointer;font-weight:600}
+  .who input:checked + span{border-color:var(--pine);background:var(--pine);color:#fff}
+  .who input:focus-visible + span{outline:3px solid var(--pencil);outline-offset:2px}
+  input[type=text],input[type=email],input[type=tel],select,textarea{width:100%;font:inherit;font-size:1rem;padding:.7rem .85rem;border:2px solid #CBD7DD;border-radius:var(--radius-sm);background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{border-color:var(--pine);outline:none}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .field{margin-bottom:16px}
+  .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+  .checks label{font-weight:400;display:flex;gap:8px;align-items:center;margin:0}
+  .form-msg{margin:14px 0 0;font-weight:600}
+  @media (max-width:820px){.join{grid-template-columns:1fr}.row,.checks{grid-template-columns:1fr}}
+
+  footer{background:var(--ink);color:#C9D4DA;padding:48px 0;font-size:1rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  footer a{color:#fff}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Many Hands home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="7" fill="#2E5E4E"/><path d="M9 16.5l4.5 4.5L23 11" fill="none" stroke="#FFE680" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Many Hands
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#tasks">Tasks</a></li>
+        <li><a href="#helpers">Become a helper</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a class="btn" href="#join">Join the list</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="where">Wake Forest, Youngsville and Franklinton, NC</p>
+        <h1 id="hero-h">Hand off the chores. Keep the good parts.</h1>
+        <p class="lede">Pick the tasks weighing on you this week. A local helper comes over and checks them off, so you get your evening back.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#join">I'm a mom, add me to the list</a>
+          <a class="btn ghost" href="#helpers">I want to help</a>
+        </div>
+      </div>
+
+      <div class="notepad" aria-label="Example to-do list being checked off">
+        <p class="title">This week</p>
+        <ul id="list">
+          <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l6 6L24 6" fill="none" stroke="#C8433A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="txt">fold 3 loads of laundry</span><span class="strike"></span></li>
+          <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l6 6L24 6" fill="none" stroke="#C8433A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="txt">reset the kitchen</span><span class="strike"></span></li>
+          <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l6 6L24 6" fill="none" stroke="#C8433A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="txt">playroom pickup</span><span class="strike"></span></li>
+          <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l6 6L24 6" fill="none" stroke="#C8433A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="txt">walk the dog</span><span class="strike"></span></li>
+          <li><svg class="tick" viewBox="0 0 28 28" aria-hidden="true"><path d="M4 15l6 6L24 6" fill="none" stroke="#C8433A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="txt">nap?? (yes, you)</span><span class="strike"></span></li>
+        </ul>
+        <p class="sig">— many hands</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <h2 id="how-h">How it works</h2>
+      <p class="lede">No contracts and no long-term commitment. Book help when you need it.</p>
+      <ol class="steps">
+        <li>
+          <h3>Make your list</h3>
+          <p>Choose from everyday tasks with set prices, so you know the cost before anyone shows up. Need one thing or five? Either is fine.</p>
+        </li>
+        <li>
+          <h3>Pick a time</h3>
+          <p>Tell us the day and time window that works. We match you with a helper from your area and send you their name and photo before the visit.</p>
+        </li>
+        <li>
+          <h3>Get it done</h3>
+          <p>Your helper works through the list and texts you when it's finished. Pay afterward and tell us how it went.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="tasks" class="tint" aria-labelledby="tasks-h">
+    <div class="wrap">
+      <div class="menu-head">
+        <div>
+          <h2 id="tasks-h">The task list</h2>
+          <p class="lede">Simple jobs, upfront prices. Don't see what you need? Ask us.</p>
+        </div>
+        <a class="btn" href="#join">Join the list</a>
+      </div>
+      <div class="menu" role="list">
+        <div class="menu-row" role="listitem"><div><h3>Laundry load</h3><p class="desc">Wash, dry, fold and put away one load.</p></div><span class="time">20 min hands-on</span><span class="price"><span class="fill">$15</span></span></div>
+        <div class="menu-row" role="listitem"><div><h3>Kitchen reset</h3><p class="desc">Dishes done, counters wiped, sink cleared, floor swept.</p></div><span class="time">About 1 hour</span><span class="price"><span class="fill">$40</span></span></div>
+        <div class="menu-row" role="listitem"><div><h3>Tidy the house</h3><p class="desc">Main living areas picked up and put back in order.</p></div><span class="time">About 45 min</span><span class="price"><span class="fill">$30</span></span></div>
+        <div class="menu-row" role="listitem"><div><h3>Playroom refresh</h3><p class="desc">Toys sorted into bins, books on shelves, floor clear.</p></div><span class="time">About 1 hour</span><span class="price"><span class="fill">$40</span></span></div>
+        <div class="menu-row" role="listitem"><div><h3>Closet or pantry clean-out</h3><p class="desc">Sort, purge with your OK, organize, bag up donations.</p></div><span class="time">About 2 hours</span><span class="price"><span class="fill">$75</span></span></div>
+        <div class="menu-row" role="listitem"><div><h3>Dog walk</h3><p class="desc">A 30-minute neighborhood walk, water bowl refilled.</p></div><span class="time">30 min</span><span class="price"><span class="fill">$20</span></span></div>
+      </div>
+      <p class="menu-note">Highlighted prices are planned launch prices and may change before we open.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-h">
+    <div class="wrap">
+      <h2 id="who-h">Built for two kinds of neighbors</h2>
+      <div class="split">
+        <div class="panel moms tint">
+          <h3>For moms</h3>
+          <p>You're carrying a lot. Some of it can be handed to someone else.</p>
+          <ul>
+            <li>Prices set before you book</li>
+            <li>Helpers who live nearby</li>
+            <li>You approve every helper before they come</li>
+            <li>Rate each visit so we keep quality high</li>
+          </ul>
+          <a class="btn" href="#join">Join as a mom</a>
+        </div>
+        <div class="panel helpers" id="helpers">
+          <h3>For helpers</h3>
+          <p>Flexible, local work that makes a real difference in someone's week.</p>
+          <ul>
+            <li>Earn <span class="fill">$XX/hour</span></li>
+            <li>Pick the days and hours that suit you</li>
+            <li>Stay close to home</li>
+            <li>Know exactly what the job is before you say yes</li>
+          </ul>
+          <a class="btn" href="#join" data-role="helper">Apply to help</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint" aria-labelledby="about-h">
+    <div class="wrap about">
+      <div class="photo">Photo of <span class="fill">[your wife's name]</span> goes here</div>
+      <div>
+        <h2 id="about-h">A local mom started this</h2>
+        <p>Hi, I'm <span class="fill">[Name]</span>. I live in Franklinton with my family, and I know how fast the laundry, dishes and pickups pile up. <span class="fill">[One or two sentences, in her own words, about why she's starting this.]</span></p>
+        <p>The old saying is true: many hands make light work. Many Hands brings neighbors together so moms get a breather and helpers earn money close to home.</p>
+        <h3>Where we serve</h3>
+        <ul class="towns">
+          <li>Wake Forest</li><li>Youngsville</li><li>Franklinton</li><li>Rolesville</li>
+        </ul>
+        <p style="margin-top:14px;font-size:1rem;color:var(--ink-soft)">Nearby but not listed? Join the list anyway. Sign-ups help us choose where to grow next.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions</h2>
+      <details>
+        <summary>When do you start?</summary>
+        <p>We're getting ready to open in <span class="fill">[month/season]</span>. Everyone on the list hears first, and the first families get <span class="fill">[launch offer, if any]</span>.</p>
+      </details>
+      <details>
+        <summary>How do you choose helpers?</summary>
+        <p><span class="fill">[Describe the real process, e.g. in-person interview, references, background check.]</span> We only send helpers we would trust in our own home.</p>
+      </details>
+      <details>
+        <summary>Is there an app?</summary>
+        <p>Not yet. For now you book by text or through this site, and a real person answers. We'll add an app once we know it would make things easier for you.</p>
+      </details>
+      <details>
+        <summary>Do I need to be home during the visit?</summary>
+        <p><span class="fill">[Your policy.]</span></p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p><span class="fill">[e.g. card or Venmo after the visit.]</span> You pay only for tasks that are finished.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="join" class="tint" aria-labelledby="join-h">
+    <div class="wrap join">
+      <div>
+        <h2 id="join-h">Get on the list</h2>
+        <p class="lede">Tell us who you are and where you live. We'll reach out personally when Many Hands opens in your town.</p>
+        <p>Questions? Text <span class="fill">[phone]</span> or email <span class="fill">[email]</span>.</p>
+      </div>
+
+      <form id="waitlist" novalidate>
+        <input type="hidden" name="_subject" value="Many Hands waitlist sign-up">
+        <fieldset>
+          <legend>I'm signing up as a</legend>
+          <div class="who">
+            <label><input type="radio" name="role" value="Mom" checked><span>Mom</span></label>
+            <label><input type="radio" name="role" value="Helper"><span>Helper</span></label>
+          </div>
+        </fieldset>
+        <div class="row">
+          <div class="field"><label for="f-name">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
+          <div class="field"><label for="f-town">Town</label>
+            <select id="f-town" name="town" required>
+              <option value="">Choose one</option>
+              <option>Wake Forest</option><option>Youngsville</option><option>Franklinton</option><option>Rolesville</option><option>Somewhere else nearby</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="f-email">Email</label><input id="f-email" type="email" name="email" autocomplete="email" required></div>
+          <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" type="tel" name="phone" autocomplete="tel"></div>
+        </div>
+        <fieldset id="mom-tasks">
+          <legend>What would help most?</legend>
+          <div class="checks">
+            <label><input type="checkbox" name="tasks" value="Laundry"> Laundry</label>
+            <label><input type="checkbox" name="tasks" value="Kitchen reset"> Kitchen reset</label>
+            <label><input type="checkbox" name="tasks" value="Tidying"> Tidying</label>
+            <label><input type="checkbox" name="tasks" value="Playroom"> Playroom</label>
+            <label><input type="checkbox" name="tasks" value="Closet/pantry"> Closet or pantry</label>
+            <label><input type="checkbox" name="tasks" value="Dog walk"> Dog walks</label>
+          </div>
+        </fieldset>
+        <div class="field" id="helper-note" hidden>
+          <label for="f-about">Tell us a little about you</label>
+          <textarea id="f-about" name="about" rows="3" placeholder="When you're free, what you enjoy doing, any experience"></textarea>
+        </div>
+        <button class="btn" type="submit" id="submit">Join the list</button>
+        <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0"><strong style="color:#fff">Many Hands</strong> (working name). Household help for moms in Wake Forest, Youngsville and Franklinton, NC.</p>
+    <p style="margin:0">Site by <a href="https://cleverwebco.com">Clever Web Co</a></p>
+  </div>
+</footer>
+
+<script>
+  // One orchestrated moment: the notepad checks itself off on load.
+  (function(){
+    const items = document.querySelectorAll('#list li');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const count = items.length - 1; // leave the last one ("nap??") unchecked, on purpose
+    if (reduce){ for (let i=0;i<count;i++) items[i].classList.add('done'); return; }
+    for (let i=0;i<count;i++) setTimeout(()=>items[i].classList.add('done'), 700 + i*650);
+  })();
+
+  // Mom/helper toggle changes which questions show
+  const form = document.getElementById('waitlist');
+  const momTasks = document.getElementById('mom-tasks');
+  const helperNote = document.getElementById('helper-note');
+  function setRole(role){
+    form.querySelector(`input[name=role][value=${role}]`).checked = true;
+    momTasks.hidden = role === 'Helper';
+    helperNote.hidden = role !== 'Helper';
+  }
+  form.querySelectorAll('input[name=role]').forEach(r => r.addEventListener('change', e => setRole(e.target.value)));
+  document.querySelectorAll('[data-role=helper]').forEach(a => a.addEventListener('click', () => setRole('Helper')));
+
+  // Submit to Formspree (same account as cleverwebco.com for now)
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const msg = document.getElementById('form-msg');
+    const btn = document.getElementById('submit');
+    const f = form.elements;
+    const name = f['name'].value.trim(), email = f['email'].value.trim(), town = f['town'].value;
+    if (!name || !email || !town){ msg.textContent = 'Add your name, email and town, then try again.'; msg.style.color = '#C8433A'; return; }
+    btn.disabled = true; btn.textContent = 'Joining…'; msg.textContent = '';
+    try{
+      const res = await fetch('https://formspree.io/f/xojnlnoq', { method:'POST', body:new FormData(form), headers:{'Accept':'application/json'} });
+      if (!res.ok) throw new Error();
+      form.reset(); setRole('Mom');
+      msg.style.color = '#2E5E4E';
+      msg.textContent = "You're on the list. We'll be in touch when we open in your town.";
+      btn.textContent = 'Joined';
+    }catch(err){
+      msg.style.color = '#C8433A';
+      msg.textContent = "Your sign-up didn't go through. Check your connection and try again.";
+      btn.disabled = false; btn.textContent = 'Join the list';
+    }
+  });
+</script>
+</body>
+</html>
